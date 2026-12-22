@@ -1,0 +1,67 @@
+[Unit]
+Description=Metallurgy Secure MCP Tunnel
+Documentation=https://github.com/openai/tunnel-client
+Wants=network-online.target
+After=network-online.target
+Conflicts=metallurgy-tunnel-test.service
+
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+Type=exec
+
+User=metallurgy-tunnel
+Group=metallurgy-tunnel
+
+WorkingDirectory=/var/lib/metallurgy-tunnel
+Environment=HOME=/var/lib/metallurgy-tunnel
+
+LoadCredential=openai-api-key:/etc/metallurgy/tunnel/openai-api-key
+
+ExecStart=/opt/tunnel-client/current/tunnel-client run \
+    --control-plane.api-key=file:%d/openai-api-key \
+    --control-plane.tunnel-id=tunnel_6b26a0a221fc8191b182adcfe9516ae0 \
+    --mcp.server-url=url=https://gateway.metal.sentinull.dev/mcp,channel=main --mcp.oauth-discovery=auto --mcp.oauth-trusted-origin=https://auth.metal.sentinull.dev --harpoon.oauth-forward-origin=https://auth.metal.sentinull.dev \
+     \
+    --health.listen-addr=127.0.0.1:8081 \
+    --log.level=info \
+    --log.format=json
+
+Restart=on-failure
+RestartSec=10s
+TimeoutStopSec=30s
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=metallurgy-tunnel
+
+# Filesystem isolation
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/metallurgy-tunnel
+PrivateTmp=true
+PrivateDevices=true
+UMask=0077
+
+# Privilege restrictions
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictSUIDSGID=true
+RestrictRealtime=true
+LockPersonality=true
+
+# Kernel protection
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+
+# Network restrictions
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

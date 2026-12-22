@@ -1,0 +1,22 @@
+fastapi==0.141.1
+uvicorn[standard]==0.52.4
+psycopg[binary]==3.3.4
+pydantic-settings==2.15.0
+httpx==0.28.1
+
+# OAuth authentication dependencies
+PyJWT==2.15.1
+cryptography==51.0.1
+cffi==2.1.1
+pycparser==3.12
+
+# MCP gateway dependencies
+mcp==1.30.0
+httpx-sse==0.4.3
+jsonschema==4.26.0
+attrs==26.1.0
+jsonschema-specifications==2025.9.1
+python-multipart==0.0.37
+referencing==0.37.0
+rpds-py==2026.9.1
+sse-starlette==4.0.1

@@ -1,0 +1,103 @@
+# ============================================================
+# Metallurgy Infrastructure - Repository Exclusions
+# ============================================================
+
+# Environment files and credentials
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+!*.env.example
+!.env.template
+!*.env.template
+
+# Secrets and authentication material
+secrets/
+credentials/
+*.secret
+*.secrets
+*.token
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_ed25519*
+authorized_keys
+known_hosts
+.htpasswd
+
+# Certificate and ACME runtime state
+letsencrypt/
+acme.json
+
+# Backups and recovery artifacts
+backup/
+backups/
+*.bak
+*.bak.*
+*.backup
+*.backup.*
+*.old
+*.dump
+*.sql.gz
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# Runtime state and persistent data
+data/
+volumes/
+runtime/
+state/
+*.db
+*.sqlite
+*.sqlite3
+*.pid
+*.sock
+*.lock
+
+# Logs and generated metrics
+logs/
+*.log
+*.log.*
+*.prom
+
+# Python and development artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Editor and operating system artifacts
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Version-controlled backup automation source
+!/scripts/backup/
+!/scripts/backup/*.sh
+
+# Approved Agency runtime reference artifacts.
+# Actual runtime data remains excluded.
+!/configs/runtime/
+/configs/runtime/*
+!/configs/runtime/gateway-image.txt
+!/configs/runtime/python-installed.txt
+!/configs/runtime/python-version.txt
+!/configs/runtime/source-verification.tsv

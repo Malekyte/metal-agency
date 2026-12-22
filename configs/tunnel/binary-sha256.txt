@@ -1,0 +1,2 @@
+6e70d8b256390aa4b7382a5a621eb48450e96606700c43e1afa438539c8dd906  /opt/tunnel-client/v0.0.23/tunnel-client
+7a3eaff69211d93d9b51bdd7ac9a399aa8f5745519ab67a2488096aee1c791c4  /opt/tunnel-client/v0.0.23/cloudflared

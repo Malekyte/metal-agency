@@ -1,0 +1,17 @@
+services:
+  api:
+    build:
+      context: ./api
+    container_name: metallurgy-api
+    restart: unless-stopped
+    env_file:
+      - agent.env
+    ports:
+      - "127.0.0.1:8080:8080"
+    networks:
+      - backend
+
+networks:
+  backend:
+    external: true
+    name: backend

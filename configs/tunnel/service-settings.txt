@@ -1,0 +1,13 @@
+UnitFileState=enabled
+Restart=on-failure
+WorkingDirectory=/var/lib/metallurgy-tunnel
+CapabilityBoundingSet=
+User=metallurgy-tunnel
+Group=metallurgy-tunnel
+ReadWritePaths=/var/lib/metallurgy-tunnel
+InaccessiblePaths=/srv/appdata /srv/backups /var/lib/docker
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+NoNewPrivileges=yes

@@ -1,0 +1,21 @@
+services:
+  ingress:
+    image: nginx:stable-alpine
+    container_name: metallurgy-ingress
+    restart: unless-stopped
+
+    ports:
+      - "192.168.0.101:8443:443"
+
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - /etc/letsencrypt/live/metal.sentinull.dev:/etc/letsencrypt/live/metal.sentinull.dev:ro
+      - /etc/letsencrypt/archive/metal.sentinull.dev:/etc/letsencrypt/archive/metal.sentinull.dev:ro
+
+    networks:
+      - ingress
+
+networks:
+  ingress:
+    name: ingress
+    driver: bridge

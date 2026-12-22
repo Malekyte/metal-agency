@@ -1,0 +1,6 @@
+ID=sha256:b0ee76fada00653df5254824aae9ce80c207c08316e7102b3533ad784d393ef9
+Created=2026-12-20T16:44:31.366171184Z
+RepoTags=["agent-api:0.4.0","agent-api:latest"]
+RepoDigests=["agent-api@sha256:b0ee76fada00653df5254824aae9ce80c207c08316e7102b3533ad784d393ef9"]
+Architecture=amd64
+OS=linux
